@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkTrack | Client & Project Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="login-page">
+    <div class="login-card">
+        <h1>WorkTrack</h1>
+        <p>Client & Project Work Management</p>
+
+        <label>Username</label>
+        <input id="loginUsername" type="text"
+               placeholder="Enter username" required>
+
+        <label>Password</label>
+        <input id="loginPassword" type="password"
+               placeholder="Enter password" required>
+
+        <button type="button" onclick="login()">Login</button>
+
+        <p id="loginError" class="error"></p>
+    </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+<div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">W</div>
+            <div>
+                <h2>WorkTrack</h2>
+                <p>Management Portal</p>
+            </div>
+        </div>
+
+        <nav>
+            <button onclick="showPage('dashboard')">Dashboard</button>
+            <button onclick="showPage('clients')">Clients</button>
+            <button onclick="showPage('projects')">Projects</button>
+            <button onclick="showPage('jobs')">Job Management</button>
+            <button onclick="showPage('users')">Users & Roles</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p id="loggedName"></p>
+            <p id="loggedRole"></p>
+            <p id="sideUser"></p>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span>/</span>
+                <strong id="pageTitle">Dashboard</strong>
+            </div>
+
+            <div class="topbar-right">
+                <span id="currentDate"></span>
+
+                <button class="theme-toggle"
+                        onclick="toggleTheme()"
+                        id="themeButton">
+                    ☾ Dark Mode
+                </button>
+
+                <div class="profile-circle" id="profileInitials">SA</div>
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Clients</span>
+                    <h2 id="totalClients">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Projects</span>
+                    <h2 id="totalProjects">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Jobs</span>
+                    <h2 id="totalJobs">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>In Progress</span>
+                    <h2 id="progressJobs">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Completed</span>
+                    <h2 id="completedJobs">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Overdue</span>
+                    <h2 id="overdueJobs">0</h2>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h3>Recent Jobs</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sl No</th>
+                                <th>Client</th>
+                                <th>Project</th>
+                                <th>Job</th>
+                                <th>Assigned To</th>
+                                <th>Delivery Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentJobsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CLIENTS -->
+        <section id="clients" class="page hidden">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Client Management</h3>
+                    <p>Add and manage company clients.</p>
+                </div>
+
+                <button id="addClientButton"
+                        onclick="openClientModal()">
+                    + Add Client
+                </button>
+            </div>
+
+            <div class="panel table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Client Name</th>
+                            <th>Contact Person</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="clientsTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="page hidden">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Project Management</h3>
+                    <p>View projects created for each client.</p>
+                </div>
+            </div>
+
+            <div id="projectContainer" class="project-grid"></div>
+
+        </section>
+
+        <!-- JOBS -->
+        <section id="jobs" class="page hidden">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Job Management</h3>
+                    <p>Track every assigned task and its delivery.</p>
+                </div>
+
+                <button id="addJobButton"
+                        onclick="openJobModal()">
+                    + Add Job
+                </button>
+            </div>
+
+            <div class="filters">
+
+                <input id="jobSearch"
+                       placeholder="Search client, project, job or employee..."
+                       oninput="renderJobs()">
+
+                <select id="statusFilter" onchange="renderJobs()">
+                    <option value="">All Statuses</option>
+                    <option>Not Started</option>
+                    <option>Work in Progress</option>
+                    <option>Completed</option>
+                    <option>Shared with Client</option>
+                    <option>Correction Required</option>
+                    <option>Approved</option>
+                </select>
+
+            </div>
+
+            <div class="panel table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Client</th>
+                            <th>Project Name</th>
+                            <th>Job Name</th>
+                            <th>Assigned By</th>
+                            <th>Assigned To</th>
+                            <th>Assigned On</th>
+                            <th>Delivery Date</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="jobsTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- USERS -->
+        <section id="users" class="page hidden">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Users & Roles</h3>
+                    <p>Manage application users and their access.</p>
+                </div>
+
+                <button id="addUserButton"
+                        onclick="openUserModal()">
+                    + Add User
+                </button>
+            </div>
+
+            <div class="panel table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- CLIENT MODAL -->
+<div id="clientModal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <span class="close"
+              onclick="closeModal('clientModal')">&times;</span>
+
+        <h2 id="clientModalTitle">Add Client</h2>
+
+        <form id="clientForm">
+
+            <input type="hidden" id="clientId">
+
+            <label>Client Name *</label>
+            <input id="clientName" required>
+
+            <label>Contact Person</label>
+            <input id="clientContact">
+
+            <label>Email</label>
+            <input id="clientEmail" type="email">
+
+            <button type="submit">Save Client</button>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- JOB MODAL -->
+<div id="jobModal" class="modal hidden">
+
+    <div class="modal-content large-modal">
+
+        <span class="close"
+              onclick="closeModal('jobModal')">&times;</span>
+
+        <h2 id="jobModalTitle">Add Job</h2>
+
+        <form id="jobForm">
+
+            <input type="hidden" id="jobId">
+
+            <label>Client *</label>
+            <select id="jobClient" required></select>
+
+            <label>Project Name *</label>
+            <input id="projectName"
+                   required
+                   placeholder="Example: New Year Social Media">
+
+            <label>Job Name *</label>
+            <input id="jobName"
+                   required
+                   placeholder="Example: New Year Poster Creation">
+
+            <label>Assigned By *</label>
+            <select id="assignedBy" required></select>
+
+            <label>Assigned To *</label>
+            <select id="assignedTo" required></select>
+
+            <label>Assigned On *</label>
+            <input id="assignedOn" type="date" required>
+
+            <label>Delivery Date *</label>
+            <input id="deliveryDate" type="date" required>
+
+            <label>Status *</label>
+            <select id="jobStatus" required>
+                <option>Not Started</option>
+                <option>Work in Progress</option>
+                <option>Completed</option>
+                <option>Shared with Client</option>
+                <option>Correction Required</option>
+                <option>Approved</option>
+            </select>
+
+            <label>Remarks</label>
+            <textarea id="jobRemarks"
+                      rows="3"
+                      placeholder="Enter work updates or comments"></textarea>
+
+            <button type="submit">Save Job</button>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- USER MODAL -->
+<div id="userModal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <span class="close"
+              onclick="closeModal('userModal')">&times;</span>
+
+        <h2 id="userModalTitle">Add User</h2>
+
+        <form id="userForm">
+
+            <input type="hidden" id="userId">
+
+            <label>Full Name *</label>
+            <input id="userName" required>
+
+            <label>Username *</label>
+            <input id="username" required>
+
+            <label>Password *</label>
+            <input id="userPassword" type="password" required>
+
+            <label>Role *</label>
+            <select id="userRole" required>
+                <option value="Admin">Admin</option>
+                <option value="User">User / Employee</option>
+                <option value="Super Admin">Super Admin</option>
+            </select>
+
+            <button type="submit">Save User</button>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
