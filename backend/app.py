@@ -15,7 +15,17 @@ app.secret_key = "worktrack_secret_key_2026"
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
-CORS(app, supports_credentials=True)
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": [
+                "https://worktrack-frontend-sq2k.onrender.com"
+            ]
+        }
+    },
+    supports_credentials=True
+)
 
 # Register API routes
 app.register_blueprint(auth_bp)
