@@ -18,13 +18,7 @@ app.config["SESSION_COOKIE_SECURE"] = True
 # Enable CORS for the frontend
 CORS(
     app,
-    resources={
-        r"/*": {
-            "origins": [
-                "https://worktrack-frontend-sq2k.onrender.com"
-            ]
-        }
-    },
+    origins=["https://worktrack-frontend-sq2k.onrender.com"],
     supports_credentials=True
 )
 
