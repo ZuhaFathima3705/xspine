@@ -1,4 +1,3 @@
-
 from flask import Flask, jsonify
 from flask_cors import CORS
 
@@ -16,10 +15,11 @@ app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "None"
 app.config["SESSION_COOKIE_SECURE"] = True
 
+# Enable CORS for the frontend
 CORS(
     app,
     resources={
-        r"/api/*": {
+        r"/*": {
             "origins": [
                 "https://worktrack-frontend-sq2k.onrender.com"
             ]
