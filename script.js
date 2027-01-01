@@ -22,7 +22,7 @@ let currentUser = null;
 // ==========================================
 
 async function apiRequest(endpoint, options = {}) {
-    const response = await fetch(`${API_URL}${endpoint}`, {
+    const response = await fetch(`${API_URL}/api${endpoint}`, {
         ...options,
         credentials: "include",
         headers: {
