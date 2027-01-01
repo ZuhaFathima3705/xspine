@@ -13,7 +13,8 @@ app = Flask(__name__)
 app.secret_key = "worktrack_secret_key_2026"
 
 app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SAMESITE"] = "None"
+app.config["SESSION_COOKIE_SECURE"] = True
 
 CORS(
     app,
